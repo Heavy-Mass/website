@@ -1,6 +1,8 @@
-// The house dial: Wake at the top, then clockwise through the day. Click or drag the knob, or use the arrow keys.
+// The house dial: Dawn in the east, Dusk in the west, Wake above and Sleep below.
+// Tap the knob to move on through the day, drag it, or use the arrow keys.
 (function () {
-  var order = ['wake', 'dawn', 'dusk', 'sleep'];
+  var order = ['wake', 'dawn', 'sleep', 'dusk'];   // clockwise from the top
+  var day = ['wake', 'dawn', 'dusk', 'sleep'];     // as the day goes
   var root = document.documentElement;
   var knob = document.querySelector('.knob');
   var theme = document.querySelector('meta[name=theme-color]');
@@ -22,7 +24,8 @@
     drag = null;                  // choosing a setting ends any drag
     knob.classList.remove('dragging');
     var step = (index - at() + 4) % 4;
-    turn = Math.round(turn / 90) * 90 + (step === 3 ? -90 : step * 90);
+    var back = step === 3 || (step === 2 && order[at()] === 'dawn');   // dawn to dusk goes over the top
+    turn = Math.round(turn / 90) * 90 + (back ? (step - 4) * 90 : step * 90);
     show(true);
   }
 
@@ -65,7 +68,7 @@
     var turned = drag.turning;
     drag = null;
     knob.classList.remove('dragging');
-    if (!turned) go((at() + 1) % 4);
+    if (!turned) go(order.indexOf(day[(day.indexOf(order[at()]) + 1) % 4]));
     else { turn = Math.round(turn / 90) * 90; show(true); }
   }
   knob.addEventListener('pointerup', drop);

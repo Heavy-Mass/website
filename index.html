@@ -21,7 +21,7 @@
 if(!/^(dawn|wake|dusk|sleep)$/.test(m||'')){var h=new Date().getHours();m=h<5||h>21?'sleep':h<7?'wake':h<18?'dawn':'dusk'}
 document.documentElement.dataset.mode=m})();
 </script>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -97,14 +97,22 @@ document.documentElement.dataset.mode=m})();
   <h2 id="anatomy">The anatomy of mass</h2>
   <div class="anatomy">
     <figure class="wall">
-      <ol>
-        <li class="steel"><span>Steel panels</span></li>
-        <li class="gap"><span>Drained gap, on rails</span></li>
-        <li class="board"><span>Sheathing</span></li>
-        <li class="frame"><span>Framing and insulation</span></li>
-        <li class="lime"><span>Limewashed wall</span></li>
-      </ol>
-      <figcaption>The wall, from outside (top) to inside. Not to scale.</figcaption>
+      <div class="cut">
+        <svg width="100%" height="278" aria-hidden="true">
+          <defs>
+            <pattern id="steel" width="75" height="34" patternUnits="userSpaceOnUse"><path d="M0 9h31l6.5-9L44 9h31v25H0z" fill="currentColor"/></pattern>
+            <pattern id="rails" y="40" width="150" height="40" patternUnits="userSpaceOnUse"><path d="M66 0h18v40H66z" fill="currentColor"/></pattern>
+            <pattern id="frame" y="118" width="150" height="128" patternUnits="userSpaceOnUse"><path class="wood" d="M0 0h24v128H0z"/><path class="batt" d="M31 17V111a7 7 0 0 0 14 0V17a7 7 0 0 1 14 0V111a7 7 0 0 0 14 0V17a7 7 0 0 1 14 0V111a7 7 0 0 0 14 0V17a7 7 0 0 1 14 0V111a7 7 0 0 0 14 0V17a7 7 0 0 1 14 0V111"/></pattern>
+          </defs>
+          <rect width="100%" height="34" fill="url(#steel)"/>
+          <rect y="40" width="100%" height="40" fill="url(#rails)"/>
+          <rect class="wood" y="86" width="100%" height="26"/>
+          <rect y="118" width="100%" height="128" fill="url(#frame)"/>
+          <rect y="252" width="100%" height="4" fill="currentColor"/><rect y="274" width="100%" height="4" fill="currentColor"/>
+        </svg>
+        <ol><li>Steel panels</li><li>Drained gap, on rails</li><li>Sheathing</li><li>Framing and insulation</li><li>Limewashed wall</li></ol>
+      </div>
+      <figcaption>A wall, cut through, from outside (top) to inside. Not to scale.</figcaption>
     </figure>
     <dl><div><dt>Structure: built in a shop</dt><dd>Walls, floors and roof parts are framed in a shop, to one pattern, then stood up on site. The wall panels arrive open, so wiring, pipes and insulation go in where you can see and inspect them. Then the wall closes.</dd></div><div><dt>Ground: one slab</dt><dd>A single concrete slab carries the house. It does not bounce or creak. You feel the difference in the first step.</dd></div><div><dt>Skin: steel with room to breathe</dt><dd>Dark steel panels hang on rails, with a gap behind them so air can move and water can drain. Damaged? Replace the panel, not the wall. The system forgives; the architecture endures.</dd></div><div><dt>Relief: lime and light</dt><dd>Limewash is brushed on by hand, so no two walls are the same. Light moves across it all day like slow water. This is not decoration. It is architecture in relief—the wall as landscape.</dd></div><div><dt>Intelligence: ambient and local</dt><dd>Sensors know when a room is in use, with no picture and no sound. Climate is managed silently. Lighting follows the day. A local server sits in a closet. No cloud. No subscriptions. What the house learns stays in the house.</dd></div><div><dt>Interface: brass and weight</dt><dd>Brass keypads patina with use. One master rotary dial holds the day: Wake, Dawn, Dusk, Sleep. The house moves through them on its own; turn the dial to get there early. Behind it, the whole house responds. The hand knows only brass.</dd></div></dl>
   </div>
@@ -121,6 +129,6 @@ document.documentElement.dataset.mode=m})();
   <p>We make software and a building system that help builders design and assemble homes.</p>
   <p class="small">© 2027 Heavy Mass. All rights reserved.</p>
 </footer>
-<script src="dial.js?v=3"></script>
+<script src="dial.js?v=4"></script>
 </body>
 </html>
