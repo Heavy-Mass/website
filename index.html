@@ -17,11 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#eceeec">
 <script>
-(function(){var m;try{m=localStorage.getItem('mode')}catch(e){}
-if(!/^(sun|moon|shelter|null)$/.test(m||''))m=matchMedia('(prefers-color-scheme: dark)').matches?'moon':'sun';
+(function(){var m;try{m=sessionStorage.getItem('setting')}catch(e){}
+if(!/^(dawn|wake|dusk|sleep)$/.test(m||'')){var h=new Date().getHours();m=h<5||h>21?'sleep':h<7?'wake':h<18?'dawn':'dusk'}
 document.documentElement.dataset.mode=m})();
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,14 +38,14 @@ document.documentElement.dataset.mode=m})();
     <fieldset>
       <legend class="vh">Turn the dial to change the light on this page</legend>
       <div class="dial">
-        <label class="detent sun"><input type="radio" name="mode" value="sun" aria-describedby="says-sun"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg><span>Sun</span></label>
-        <label class="detent moon"><input type="radio" name="mode" value="moon" aria-describedby="says-moon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 0 17.6 10.5 10.5 0 0 1 0-17.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Moon</span></label>
-        <label class="detent shelter"><input type="radio" name="mode" value="shelter" aria-describedby="says-shelter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12.5 12 4l9.5 8.5M5.5 10.5V20h13v-9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Shelter</span></label>
-        <label class="detent null"><input type="radio" name="mode" value="null" aria-describedby="says-null"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>Null</span></label>
+        <label class="detent wake"><input type="radio" name="mode" value="wake" aria-describedby="says-wake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.7 10.7c.8.7 1.2 1.4 1.2 2.3h5c0-.9.4-1.6 1.2-2.3A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wake</span></label>
+        <label class="detent dawn"><input type="radio" name="mode" value="dawn" aria-describedby="says-dawn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19M6.5 19a5.5 5.5 0 0 1 11 0M12 9V3M9 6l3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dawn</span></label>
+        <label class="detent dusk"><input type="radio" name="mode" value="dusk" aria-describedby="says-dusk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 19h19M6.5 19a5.5 5.5 0 0 1 11 0M12 3v6M9 6l3 3 3-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dusk</span></label>
+        <label class="detent sleep"><input type="radio" name="mode" value="sleep" aria-describedby="says-sleep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 3.2a9 9 0 1 0 0 17.6 10.5 10.5 0 0 1 0-17.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sleep</span></label>
         <button type="button" class="knob" tabindex="-1" aria-hidden="true"><span class="pointer"></span></button>
       </div>
     </fieldset>
-    <p class="mode-says" aria-hidden="true"><span id="says-sun">Active ventilation, cool light, energy.</span><span id="says-moon">Warm light, acoustic dampening, calm.</span><span id="says-shelter">Perimeter secured, systems standby.</span><span id="says-null">Presence without agenda. The house just coexists.</span></p>
+    <p class="mode-says" aria-hidden="true"><span id="says-wake">Light comes up slowly, before the sun does.</span><span id="says-dawn">Blinds open. Cool light, fresh air.</span><span id="says-dusk">Warm light. The house quiets.</span><span id="says-sleep">Lights out, blinds closed, doors locked.</span></p>
   </form>
 </header>
 
@@ -106,13 +106,13 @@ document.documentElement.dataset.mode=m})();
       </ol>
       <figcaption>The wall, from outside (top) to inside. Not to scale.</figcaption>
     </figure>
-    <dl><div><dt>Structure: built in a shop</dt><dd>Walls, floors and roof parts are framed in a shop, to one pattern, then stood up on site. The wall panels arrive open, so wiring, pipes and insulation go in where you can see and inspect them. Then the wall closes.</dd></div><div><dt>Ground: one slab</dt><dd>A single concrete slab carries the house. It does not bounce or creak. You feel the difference in the first step.</dd></div><div><dt>Skin: steel with room to breathe</dt><dd>Dark steel panels hang on rails, with a gap behind them so air can move and water can drain. Damaged? Replace the panel, not the wall. The system forgives; the architecture endures.</dd></div><div><dt>Relief: lime and light</dt><dd>Limewash is brushed on by hand, so no two walls are the same. Light moves across it all day like slow water. This is not decoration. It is architecture in relief—the wall as landscape.</dd></div><div><dt>Intelligence: ambient and local</dt><dd>Sensors know when a room is in use, with no picture and no sound. Climate is managed silently. Lighting follows the day. A local server sits in a closet. No cloud. No subscriptions. What the house learns stays in the house.</dd></div><div><dt>Interface: brass and weight</dt><dd>Brass keypads patina with use. One master rotary dial commands the space: Sun, Moon, Shelter, Null. Behind the dial, the whole house responds. The hand knows only brass.</dd></div></dl>
+    <dl><div><dt>Structure: built in a shop</dt><dd>Walls, floors and roof parts are framed in a shop, to one pattern, then stood up on site. The wall panels arrive open, so wiring, pipes and insulation go in where you can see and inspect them. Then the wall closes.</dd></div><div><dt>Ground: one slab</dt><dd>A single concrete slab carries the house. It does not bounce or creak. You feel the difference in the first step.</dd></div><div><dt>Skin: steel with room to breathe</dt><dd>Dark steel panels hang on rails, with a gap behind them so air can move and water can drain. Damaged? Replace the panel, not the wall. The system forgives; the architecture endures.</dd></div><div><dt>Relief: lime and light</dt><dd>Limewash is brushed on by hand, so no two walls are the same. Light moves across it all day like slow water. This is not decoration. It is architecture in relief—the wall as landscape.</dd></div><div><dt>Intelligence: ambient and local</dt><dd>Sensors know when a room is in use, with no picture and no sound. Climate is managed silently. Lighting follows the day. A local server sits in a closet. No cloud. No subscriptions. What the house learns stays in the house.</dd></div><div><dt>Interface: brass and weight</dt><dd>Brass keypads patina with use. One master rotary dial holds the day: Wake, Dawn, Dusk, Sleep. The house moves through them on its own; turn the dial to get there early. Behind it, the whole house responds. The hand knows only brass.</dd></div></dl>
   </div>
 </section>
 
 <section aria-labelledby="experience">
   <div class="slab reckon-head"><h2 id="experience">The experience</h2></div>
-  <div class="trio"><div class="slab prose"><h3>Approach</h3><p>You arrive through native grasses. A dark gabled house sits low against the hill. The door unlatches with a heavy <em>thunk</em>. You push it open yourself. The house permits; it does not perform.</p></div><div class="slab prose"><h3>Living</h3><p>Inside, the chaos of the world falls away. Light spills from hidden coves, calibrated to the winter grey outside. Shadows shift across a limewashed wall, anchoring a vapor fire that rolls with startling realism. You turn the brass dial. The mechanical click registers in your wrist. Lights warm, speakers hush, the house settles.</p></div><div class="slab prose"><h3>Rest</h3><p>The bedroom is quieter still. There is nothing to tap. Light rises with your natural wake time. At night, one tug of a brass pendant pauses the sensors. The room breathes. You sleep.</p></div></div>
+  <div class="trio"><div class="slab prose"><h3>Approach</h3><p>You arrive through native grasses. A dark gabled house sits low against the hill. The door unlatches with a heavy <em>thunk</em>. You push it open yourself. The house permits; it does not perform.</p></div><div class="slab prose"><h3>Living</h3><p>Inside, the chaos of the world falls away. Light spills from hidden coves, calibrated to the winter grey outside. Shadows shift across a limewashed wall, anchoring a vapor fire that rolls with startling realism. You turn the brass dial to Dusk. The mechanical click registers in your wrist. Lights warm, speakers hush, the house settles.</p></div><div class="slab prose"><h3>Rest</h3><p>The bedroom is quieter still. There is nothing to tap. In the morning, light comes up slowly, before the sun does. At night, one tug of a brass pendant pauses the sensors. The room breathes. You sleep.</p></div></div>
 </section>
 </main>
 
@@ -121,6 +121,6 @@ document.documentElement.dataset.mode=m})();
   <p>We make software and a building system that help builders design and assemble homes.</p>
   <p class="small">© 2027 Heavy Mass. All rights reserved.</p>
 </footer>
-<script src="dial.js"></script>
+<script src="dial.js?v=2"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
-// The house dial: four detents. Click or drag the knob, or use the arrow keys on the labels.
+// The house dial: Wake on the left, then clockwise through the day. Click or drag the knob, or use the arrow keys.
 (function () {
-  var order = ['sun', 'moon', 'shelter', 'null'];
+  var order = ['dawn', 'dusk', 'sleep', 'wake'];
   var root = document.documentElement;
   var knob = document.querySelector('.knob');
   var theme = document.querySelector('meta[name=theme-color]');
@@ -15,7 +15,7 @@
     document.querySelector('input[value="' + mode + '"]').checked = true;
     theme.content = getComputedStyle(root).getPropertyValue('--slab').trim();
     if (!save) return;
-    try { localStorage.setItem('mode', mode); } catch (e) {}
+    try { sessionStorage.setItem('setting', mode); } catch (e) {}
     if (navigator.vibrate) navigator.vibrate(12);
   }
   function go(index) {            // the short way round
