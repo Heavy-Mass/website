@@ -42,15 +42,15 @@ h3,dt{font-weight:900;font-size:clamp(1.3rem,1.1rem + .8vw,1.75rem);line-height:
 fieldset{border:0;min-width:0}
 .dial{position:relative;aspect-ratio:1;width:min(100%,21.5rem);margin-inline:auto}
 .detent{position:absolute;width:4.5rem;height:4.5rem;display:grid;place-content:center;justify-items:center;gap:.2rem;cursor:pointer;color:var(--soft);font:600 .8125rem/1 var(--plain);transition:color .3s}
-.detent svg{width:1.5rem;height:1.5rem}
+.detent svg{width:1.75rem;height:1.75rem}
 .detent input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
 .detent:has(:checked){color:var(--brass)}
 .detent:hover{color:var(--ink)}
 .detent:has(:focus-visible){outline:3px solid var(--brass);outline-offset:-2px;border-radius:50%}
-.detent.dawn{top:0;left:calc(50% - 2.25rem)}
-.detent.dusk{right:0;top:calc(50% - 2.25rem)}
-.detent.sleep{bottom:0;left:calc(50% - 2.25rem)}
-.detent.wake{left:0;top:calc(50% - 2.25rem)}
+.detent.wake{top:0;left:calc(50% - 2.25rem)}
+.detent.dawn{right:0;top:calc(50% - 2.25rem)}
+.detent.dusk{bottom:0;left:calc(50% - 2.25rem)}
+.detent.sleep{left:0;top:calc(50% - 2.25rem)}
 .knob{position:absolute;inset:4.6rem;border:0;padding:0;border-radius:50%;cursor:grab;touch-action:none;
   background:
    radial-gradient(circle,#0000 0 62%,#3b2708 62.5% 64%,#0000 64.5%),
@@ -58,6 +58,7 @@ fieldset{border:0;min-width:0}
   box-shadow:0 0 0 3px #3b2708,0 14px 26px -8px #0009;
   transform:rotate(var(--turn,0deg));transition:transform .38s cubic-bezier(.3,1.7,.5,1)}
 .knob:active{cursor:grabbing}
+.knob:focus-visible{outline:none}
 .knob.dragging{transition:none}
 .pointer{position:absolute;left:calc(50% - 3.5px);top:5%;width:7px;height:24%;background:#2b1c05;border-radius:4px}
 [data-mode=sleep] .knob{filter:brightness(.6)}

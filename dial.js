@@ -1,6 +1,6 @@
-// The house dial: Wake on the left, then clockwise through the day. Click or drag the knob, or use the arrow keys.
+// The house dial: Wake at the top, then clockwise through the day. Click or drag the knob, or use the arrow keys.
 (function () {
-  var order = ['dawn', 'dusk', 'sleep', 'wake'];
+  var order = ['wake', 'dawn', 'dusk', 'sleep'];
   var root = document.documentElement;
   var knob = document.querySelector('.knob');
   var theme = document.querySelector('meta[name=theme-color]');
